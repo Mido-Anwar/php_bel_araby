@@ -2,7 +2,6 @@
     <x-slot name="header">
         <x-dashboard-head :text="'Edit: ' . $builtInFunction->name" />
 
-        <x-dashboard-paragraph :text="'edit builtin function '" />
     </x-slot>
 
     <div class="py-12">
@@ -11,7 +10,6 @@
                 <x-dashboard-head :text="$builtInFunction->name" />
             </div>
             <x-dashboard-paragraph :text="$builtInFunction->description" />
-            <h2>Builtin Function edit</h2>
             <x-hidden-form :action-url="route('builtin.update', $builtInFunction->id)" :open="false" :fields="[
                 [
                     'name' => 'name',
