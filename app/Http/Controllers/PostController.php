@@ -63,6 +63,8 @@ class PostController extends Controller
         $post = Post::create([
             'title'   => $validated['title'],
             'content' => $validated['content'],
+            'series_slug' => $validated['series_slug'] ?? null,
+            'series_order' => $validated['series_order'] ?? null,
             'user_id' => Auth::id(),
         ]);
 
@@ -116,6 +118,8 @@ class PostController extends Controller
         $post->update([
             'title'   => $validated['title'],
             'content' => $validated['content'],
+            'series_slug' => $validated['series_slug'] ?? null,
+            'series_order' => $validated['series_order'] ?? null,
         ]);
 
         if ($request->hasFile('image')) {
