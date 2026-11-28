@@ -32,6 +32,8 @@ class Post extends Model
         'title',
         'slug',
         'content',
+        'series_slug',
+        'series_order',
         'user_id',
         'is_published',
     ];

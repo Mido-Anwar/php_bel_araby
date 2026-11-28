@@ -24,7 +24,8 @@
                         </div>
                         <div>
                             <h3 class="text-xl font-bold text-gray-900 dark:text-white">إضافة مقال جديد</h3>
-                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">املأ التفاصيل أدناه لكتابة ونشر مقال جديد في المدونة.</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">املأ التفاصيل أدناه لكتابة ونشر
+                                مقال جديد في المدونة.</p>
                         </div>
                     </div>
                 </div>
@@ -40,14 +41,15 @@
                             class="text-sm font-semibold text-gray-700 dark:text-gray-300" />
                         <x-text-input id="title" name="title" type="text"
                             class="w-full px-4 py-3 rounded-xl border-gray-200 dark:border-gray-700 dark:bg-gray-900/50 dark:text-gray-100 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all duration-200 shadow-sm"
-                            placeholder="مثال: الدليل الشامل للبدء في تطوير الويب" :value="old('title')" required
-                            autofocus dir="auto" />
+                            placeholder="مثال: الدليل الشامل للبدء في تطوير الويب" :value="old('title')" required autofocus
+                            dir="auto" />
                         <x-input-error :messages="$errors->get('title')" class="mt-1 text-xs" />
                     </div>
 
                     <!-- Field: Post Content -->
                     <div class="mb-4">
-                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">محتوى المقال</label>
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">محتوى
+                            المقال</label>
 
                         <!-- المكان اللي هيترسم فيه المحرر -->
                         <div id="markdown-editor"></div>
@@ -59,6 +61,37 @@
                             <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                         @enderror
                     </div>
+                    <!-- Field: Post Series Name -->
+                    <div class="mb-4">
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                            سلسلة المقالات (اختياري)</label>
+
+                        <!-- حقل مخفي لتخزين محتوى الماركداون وإرساله للكونترولر -->
+                        <input  class="w-full px-4 py-3 rounded-xl border-gray-200 dark:border-gray-700 dark:bg-gray-900/50 dark:text-gray-100 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all duration-200 shadow-sm"
+                         type="text" id="series_slug" name="series_slug"
+                            value="{{ old('series_slug', $post->series_slug ?? '') }}"
+                            placeholder="مثال: laravel-auth-series">
+                        @error('content')
+                            <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                        @enderror
+                    </div>
+                    <div class="mb-4">
+            <label for="series_order">ترتيب المقال في السلسلة</label>
+            <input
+            class="w-full px-4 py-3 rounded-xl border-gray-200 dark:border-gray-700 dark:bg-gray-900/50 dark:text-gray-100 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all duration-200 shadow-sm"
+                type="number"
+                id="series_order"
+                name="series_order"
+                min="1"
+                max="65535"
+                step="1"
+                value="{{ old('series_order', $post->series_order ?? '') }}"
+                placeholder="مثال: 1"
+            >
+            @error('series_order')
+                <small class="text-danger">{{ $message }}</small>
+            @enderror
+        </div>
 
                     <!-- Field: Post Image Upload with Alpine.js Preview -->
                     <div class="space-y-2">
@@ -98,7 +131,8 @@
                                         </svg>
                                     </div>
                                     <p class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                                        <span class="text-emerald-600 dark:text-emerald-400 underline">انقر للرفع</span> أو اسحب وأفلت الصورة هنا
+                                        <span class="text-emerald-600 dark:text-emerald-400 underline">انقر للرفع</span>
+                                        أو اسحب وأفلت الصورة هنا
                                     </p>
                                     <p class="text-xs text-gray-400 mt-1">PNG, JPG, WEBP بحد أقصى 5 ميجابايت</p>
                                 </div>
@@ -108,7 +142,8 @@
                                     class="absolute bottom-0 left-0 right-0 bg-black/60 backdrop-blur-md text-white text-xs px-4 py-3 truncate flex justify-between items-center border-t border-white/10">
                                     <span x-text="fileName" class="truncate font-medium"></span>
                                     <span
-                                        class="text-xs text-emerald-300 hover:text-emerald-200 font-semibold underline">تغيير الصورة</span>
+                                        class="text-xs text-emerald-300 hover:text-emerald-200 font-semibold underline">تغيير
+                                        الصورة</span>
                                 </div>
 
                                 <input id="image" name="image" type="file" accept="image/*" class="sr-only"

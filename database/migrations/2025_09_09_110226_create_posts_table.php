@@ -14,7 +14,8 @@ return new class extends Migration
             $table->string('title');
             $table->string('slug')->unique();
             $table->longText('content');
-
+            $table->string('series_slug')->nullable();
+            $table->unsignedSmallInteger('series_order')->nullable();
             $table->foreignId('user_id')
                 ->nullable()
                 ->constrained()
@@ -26,6 +27,7 @@ return new class extends Migration
             $table->softDeletes();
 
             $table->index(['is_published', 'created_at']);
+            $table->index(['series_slug', 'series_order']);
         });
     }
 
