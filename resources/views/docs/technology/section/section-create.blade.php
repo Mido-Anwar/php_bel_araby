@@ -25,13 +25,14 @@
                         <div>
                             <h3 class="text-xl font-bold text-gray-900 dark:text-white">إضافة قسم إلى:
                                 {{ $technology->name }}</h3>
-                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">املأ التفاصيل أدناه لإنشاء قسم جديد تحت هذه التقنية.</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">املأ التفاصيل أدناه لإنشاء قسم
+                                جديد تحت هذه التقنية.</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Form Body -->
-                <form action="{{ route('section.store',$technology) }}" method="POST" class="p-6 sm:p-8 space-y-6">
+                <form action="{{ route('section.store', $technology) }}" method="POST" class="p-6 sm:p-8 space-y-6">
                     @csrf
 
                     <!-- Hidden Foreign Key -->
@@ -44,15 +45,16 @@
                         <div class="relative">
                             <x-text-input id="title" name="title" type="text"
                                 class="w-full px-4 py-3 rounded-xl border-gray-200 dark:border-gray-700 dark:bg-gray-900/50 dark:text-gray-100 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all duration-200 shadow-sm"
-                                placeholder="مثال: الأساسيات، المفاهيم المتقدمة، التوجيه (Routing)" required
-                                autofocus dir="auto" />
+                                placeholder="مثال: الأساسيات، المفاهيم المتقدمة، التوجيه (Routing)" required autofocus
+                                dir="auto" />
                         </div>
                         <x-input-error :messages="$errors->get('title')" class="mt-1 text-xs" />
                     </div>
 
                     <!-- Field: Description -->
                     <div class="mb-4">
-                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">وصف القسم</label>
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">وصف
+                            القسم</label>
 
                         <!-- المكان اللي هيترسم فيه المحرر -->
                         <div id="markdown-editor"></div>
@@ -88,4 +90,7 @@
             </div>
         </div>
     </div>
+    @pushOnce('scripts')
+        @vite('resources/js/text-editor.js')
+    @endPushOnce
 </x-app-layout>

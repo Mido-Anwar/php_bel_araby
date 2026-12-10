@@ -119,4 +119,7 @@
             </div>
         </div>
     </div>
+    @pushOnce('scripts')
+    @vite('resources/js/text-editor.js')
+@endPushOnce
 </x-app-layout>

@@ -25,7 +25,7 @@ class PostController extends Controller
         $title = 'إدارة المنشورات';
         $user  = Auth::user();
 
-        $query = Post::select('id', 'title', 'user_id', 'slug', 'is_published', 'created_at')
+        $query = Post::select('id', 'title', 'user_id', 'slug', 'is_published', 'series_slug', 'series_order', 'created_at')
             ->with(['image:id,mediable_id,mediable_type,file_path,alt_text', 'user:id,name'])
             ->latest();
 
@@ -98,7 +98,6 @@ class PostController extends Controller
      */
     public function edit(Post $post): View
     {
-        $this->authorizeOwnerOrAdmin($post);
         $title = 'تعديل المنشور';
         return view('blog.post.post-edit', compact('post', 'title'));
     }
@@ -112,8 +111,7 @@ class PostController extends Controller
      */
     public function update(UpdatePostRequest $request, Post $post): RedirectResponse
     {
-        $this->authorizeOwnerOrAdmin($post);
-
+        $this->authorize('update', $post);
         $validated = $request->validated();
         $post->update([
             'title'   => $validated['title'],
@@ -140,7 +138,7 @@ class PostController extends Controller
      */
     public function publish(Post $post): RedirectResponse
     {
-        $this->authorizeOwnerOrAdmin($post);
+        $this->authorize('publish', $post);
 
         $post->update([
             'is_published' => true,
@@ -159,7 +157,7 @@ class PostController extends Controller
      */
     public function unpublish(Post $post): RedirectResponse
     {
-        $this->authorizeOwnerOrAdmin($post);
+        $this->authorize('unpublish', $post);
 
         $post->update([
             'is_published' => false,
@@ -178,7 +176,7 @@ class PostController extends Controller
      */
     public function destroy(Post $post): RedirectResponse
     {
-        $this->authorizeOwnerOrAdmin($post);
+        $this->authorize('delete', $post);
 
         // Clean up physically attached image if present
         $post->deleteAttachedImage();
@@ -222,17 +220,5 @@ class PostController extends Controller
         ]);
     }
 
-    /**
-     * Helper method to check if current user is owner or super-admin.
-     *
-     * @param Post $post
-     * @return void
-     */
-    private function authorizeOwnerOrAdmin(Post $post): void
-    {
-        $user = Auth::user();
-        if ($user->id !== $post->user_id && ! $user->hasRole('super-admin')) {
-            abort(403, 'Unauthorized action.');
-        }
-    }
+
 }

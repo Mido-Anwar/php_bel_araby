@@ -25,7 +25,8 @@
                         <div>
                             <h3 class="text-xl font-bold text-gray-900 dark:text-white">تعديل: {{ $technology->name }}
                             </h3>
-                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">قم بتحديث المعلومات الخاصة بهذه التقنية.</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-0.5">قم بتحديث المعلومات الخاصة بهذه
+                                التقنية.</p>
                         </div>
                     </div>
                 </div>
@@ -42,7 +43,8 @@
                         <div class="relative">
                             <x-text-input id="name" name="name" type="text"
                                 class="w-full px-4 py-3 rounded-xl border-gray-200 dark:border-gray-700 dark:bg-gray-900/50 dark:text-gray-100 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all duration-200 shadow-sm"
-                                placeholder="مثال: Laravel, React, Vue.js" :value="old('name', $technology->name)" required autofocus dir="auto" />
+                                placeholder="مثال: Laravel, React, Vue.js" :value="old('name', $technology->name)" required autofocus
+                                dir="auto" />
                         </div>
                         <x-input-error :messages="$errors->get('name')" class="mt-1 text-xs" />
                     </div>
@@ -50,7 +52,8 @@
                     <!-- Field: Description -->
                     <!-- Technology Description (Toast UI Editor) -->
                     <div class="mb-4">
-                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">وصف التقنية</label>
+                        <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">وصف
+                            التقنية</label>
 
                         <div id="markdown-editor"></div>
 
@@ -85,4 +88,7 @@
             </div>
         </div>
     </div>
+    @pushOnce('scripts')
+        @vite('resources/js/text-editor.js')
+    @endPushOnce
 </x-app-layout>

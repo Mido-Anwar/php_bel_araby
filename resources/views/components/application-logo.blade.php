@@ -8,6 +8,6 @@
 
     <!-- Text Logo -->
     <span class="text-2xl font-black tracking-tight text-white font-mono">
-        Whiscra<span class="text-yellow-500 group-hover:text-yellow-300 transition-colors">show</span><span class="text-yellow-400">.</span>
+        Whiscra<span class="text-yellow-500 group-hover:text-yellow-300 transition-colors">show</span>
     </span>
 </a>
