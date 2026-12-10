@@ -3,13 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Mail\ContactMail;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Throwable;
 
 class ContactController extends Controller
 {
     /**
-     * view contact form
+     * Display the contact form view.
      */
     public function index()
     {
@@ -17,7 +19,7 @@ class ContactController extends Controller
     }
 
     /**
-     * استقبال الرسالة وإرسالها.
+     * Validate and send the contact form message via email.
      */
     public function send(Request $request)
     {
@@ -35,8 +37,19 @@ class ContactController extends Controller
             'message.min' => 'الرسالة قصيرة جدًا (10 أحرف على الأقل).',
         ]);
 
-         Mail::to('contact@whiscrashow.com')->send(new ContactMail($validated));
+        try {
+            Mail::to(config('mail.from.address'))->send(new ContactMail($validated));
 
-        return back()->with('success-sending-message', 'تم إرسال رسالتك بنجاح. هنرد عليك في أقرب وقت.');
+            return back()->with('success-sending-message', 'تم إرسال رسالتك بنجاح. هنرد عليك في أقرب وقت.');
+        } catch (Throwable $e) {
+            Log::error('Contact email failed: ' . $e->getMessage(), [
+                'email' => $validated['email'],
+                'subject' => $validated['subject'],
+            ]);
+
+            return back()
+                ->withInput()
+                ->with('error-sending-message', 'تعذر إرسال الرسالة حاليًا. حاول مرة أخرى لاحقًا.');
+        }
     }
 }

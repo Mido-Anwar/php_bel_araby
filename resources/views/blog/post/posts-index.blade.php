@@ -32,7 +32,7 @@
     <div class="py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
         <!-- Flash Message -->
-       <div class="mt-4 space-y-2">
+        <div class="mt-4 space-y-2">
             <x-message :message="session('success-store-post')" :color="'green'" />
             <x-message :message="session('success-update-post')" :color="'blue'" />
             <x-message :message="session('success-delete-post')" :color="'red'" />
@@ -48,19 +48,20 @@
                     <thead
                         class="bg-gray-50/80 dark:bg-gray-900/50 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider border-b border-gray-100 dark:border-gray-700/60">
                         <tr>
-                            <th scope="col" class="px-6 py-4">#</th>
-                            <th scope="col" class="px-6 py-4">الصورة</th>
-                            <th scope="col" class="px-6 py-4 max-w-xs">العنوان (Title)</th>
-                            <th scope="col" class="px-6 py-4">الحالة</th>
-                            <th scope="col" class="px-6 py-4">الكاتب (Author)</th>
-                            <th scope="col" class="px-6 py-4 text-center">الإجراءات</th>
+                            <th scope="col" class="px-4 py-4">#</th>
+                            <th scope="col" class="px-4 py-4">الصورة</th>
+                            <th scope="col" class="px-4 py-4 max-w-xs">العنوان (Title)</th>
+                            <th scope="col" class="px-4 py-4">الحالة</th>
+                            <th scope="col" class="px-4 py-4">الكاتب (Author)</th>
+                            <th scope="col" class="px-4 py-4">اسم السلسلة </th>
+                            <th scope="col" class="px-4 py-4 text-center">الإجراءات</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100 dark:divide-gray-700/60">
                         @forelse ($posts as $post)
                             <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-700/30 transition-colors">
-                                <td class="px-6 py-4 font-bold text-gray-500 dark:text-gray-500">
-                                    {{ $post->id }}
+                                <td class="px-6 py-4 font-bold text-gray-700 dark:text-gray-400">
+                                    {{ $loop->iteration  }}
                                 </td>
 
                                 <!-- Column: Post Image -->
@@ -70,22 +71,17 @@
                                         @if ($post->image)
                                             <img src="{{ asset('storage/' . $post->image->file_path) }}"
                                                 alt="{{ $post->image->alt_text }}" loading="lazy"
-                                                class="w-full h-auto rounded-lg object-cover">
+                                                class="w-full h-auto  object-cover">
                                         @else
                                             {{-- Placeholder SVG مدمج --}}
                                             <div
-                                                class="w-full h-52 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 rounded-xl border border-gray-200/50 dark:border-gray-700/50">
-                                                <svg class="w-10 h-10 mb-3 text-emerald-600 dark:text-emerald-400 opacity-80"
-                                                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                class="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-gray-900 text-emerald-600 dark:text-emerald-400">
+                                                <svg class="w-5 h-5 opacity-80" fill="none" stroke="currentColor"
+                                                    viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round"
                                                         stroke-width="1.5"
                                                         d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M4 8h16M4 8a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2V8z" />
                                                 </svg>
-                                                <!-- عرض عنوان المقال هنا كـ Cover افتراضي -->
-                                                <span
-                                                    class="text-sm font-bold text-gray-700 dark:text-gray-300 line-clamp-2 leading-tight">
-                                                    {{ $post->title }}
-                                                </span>
                                             </div>
                                         @endif
                                     </div>
@@ -94,13 +90,10 @@
                                 <!-- Column: Compact Title -->
                                 <td class="px-6 py-4 max-w-xs">
                                     <a href="{{ route('post.show', $post) }}"
-                                        class="font-bold text-gray-900 dark:text-white truncate"
-                                        title="{{ $post->title }}">
-                                        {{ $post->title }}
+                                        class="font-bold text-gray-900 dark:text-white truncate">
+                                        {{ Str::limit(strip_tags($post->title ?? ''), 20) }}
                                     </a>
-                                    <p class="text-xs text-gray-400 truncate mt-0.5">
-                                        {{ Str::limit(strip_tags($post->body ?? ($post->content ?? '')), 45) }}
-                                    </p>
+
                                 </td>
 
                                 <!-- Column: Status Badge -->
@@ -131,12 +124,29 @@
                                         </span>
                                     </div>
                                 </td>
+                                <td class="px-6 py-4 whitespace-nowrap">
+                                    @if ($post->series_slug)
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                                            <span>{{ $post->series_slug }}</span>
+                                            @if ($post->series_order)
+                                                <span class="opacity-60">•</span>
+                                                <span class="font-bold">#{{ $post->series_order }}</span>
+                                            @endif
+                                        </span>
+                                    @else
+                                        <span
+                                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-gray-500/10 text-gray-500 dark:text-gray-400 border border-gray-500/20">
+                                            بدون سلسلة
+                                        </span>
+                                    @endif
+                                </td>
 
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex items-center justify-center gap-2">
                                         <!-- Toggle Publish Link -->
                                         <!-- Toggle Publish / Unpublish Form -->
-                                        @if (Auth::user()->hasRole('super-admin'))
+                                        @can('publish', $post)
                                             @if ($post->is_published)
                                                 <!-- Unpublish Form -->
                                                 <form action="{{ route('post.unpublish', $post) }}" method="POST"
@@ -168,8 +178,7 @@
                                                         <svg class="w-5 h-5" fill="none" stroke="currentColor"
                                                             viewBox="0 0 24 24">
                                                             <path stroke-linecap="round" stroke-linejoin="round"
-                                                                stroke-width="2"
-                                                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                                stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                                 stroke-width="2"
                                                                 d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -177,23 +186,23 @@
                                                     </button>
                                                 </form>
                                             @endif
-                                        @endif
-                                        <!-- Edit -->
-                                        @if (Auth::user()->hasRole('super-admin') || Auth::id() === $post->user_id)
+                                        @endcan
+                                        <!-- Edit & Delete conditions -->
+                                        @can('update', $post)
                                             <a href="{{ route('post.edit', $post) }}"
                                                 class="p-2 rounded-lg text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/50 transition-colors"
                                                 title="تعديل">
                                                 <svg class="w-5 h-5" fill="none" stroke="currentColor"
                                                     viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        stroke-width="2"
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                         d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                                 </svg>
                                             </a>
-
-                                            <!-- Delete -->
+                                        @endcan
+                                        <!-- Delete -->
+                                        @can('delete', $post)
                                             <form action="{{ route('post.destroy', $post) }}" method="POST"
-                                                onsubmit="return confirm('هل أنت تأكد من حذف هذا المنشور؟');">
+                                                onsubmit="return confirm('هل أنت متأكد من حذف هذا المنشور؟');">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit"
@@ -207,13 +216,13 @@
                                                     </svg>
                                                 </button>
                                             </form>
-                                        @endif
+                                        @endcan
                                     </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="px-6 py-12 text-center text-gray-400 dark:text-gray-500">
+                                <td colspan="7" class="px-6 py-12 text-center text-gray-400 dark:text-gray-500">
                                     لا توجد منشورات مضافة حتى الآن.
                                 </td>
                             </tr>

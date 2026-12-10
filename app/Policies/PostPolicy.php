@@ -8,6 +8,22 @@ use Illuminate\Auth\Access\Response;
 
 class PostPolicy
 {
+
+    /**
+     * Determine whether the user can perform any action before checking specific abilities.
+     *
+     * @param  \App\Models\User  $user
+     * @param  string  $ability
+     * @return bool|null
+     */
+    public function before(User $user, string $ability): ?bool
+    {
+        if ($user->hasRole('super-admin')) {
+            return true;
+        }
+
+        return null;
+    }
     /**
      * Determine whether the user can view any models.
      */
@@ -37,7 +53,7 @@ class PostPolicy
      */
     public function update(User $user, Post $post): bool
     {
-        return false;
+        return $user->hasRole('writer') && (int) $user->id === (int) $post->user_id;
     }
 
     /**
@@ -45,7 +61,7 @@ class PostPolicy
      */
     public function delete(User $user, Post $post): bool
     {
-        return false;
+        return $user->hasRole('writer') && (int) $user->id === (int) $post->user_id;
     }
 
     /**
@@ -62,5 +78,14 @@ class PostPolicy
     public function forceDelete(User $user, Post $post): bool
     {
         return false;
+    }
+    public function publish(User $user, Post $post): bool
+    {
+        return $user->hasRole('super-admin');
+    }
+
+    public function unpublish(User $user, Post $post): bool
+    {
+        return $user->hasRole('super-admin');
     }
 }
