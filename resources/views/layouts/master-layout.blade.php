@@ -55,6 +55,7 @@
 
         @livewireScripts
     </div>
+    @stack('scripts')
 </body>
 
 </html>

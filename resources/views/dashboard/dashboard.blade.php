@@ -10,13 +10,7 @@
                 </p>
             </div>
 
-            <a href="{{ route('post.create') }}"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-md shadow-blue-500/20 transition-all active:scale-95">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                </svg>
-                <span>منشور جديد</span>
-            </a>
+     
         </div>
     </x-slot>
 
@@ -165,10 +159,7 @@
                     <h3 class="font-bold text-gray-900 dark:text-white text-base">
                         أحدث المنشورات
                     </h3>
-                    <a href="{{ route('posts.index') }}"
-                        class="text-xs text-blue-600 hover:text-blue-700 dark:text-blue-400 font-semibold">
-                        عرض الكل ←
-                    </a>
+
                 </div>
 
                 <div class="divide-y divide-gray-100 dark:divide-gray-700/60">
@@ -180,7 +171,7 @@
                                     class="w-10 h-10 rounded-lg bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 overflow-hidden shrink-0">
                                     @if ($latestPost->image && ($latestPost->image->url ?? $latestPost->image->path))
                                         <img src="{{ $latestPost->image->url ?? asset('storage/' . $latestPost->image->path) }}"
-                                            class="w-full h-full object-cover">
+                                            class="w-full h-full object-cover" alt="{{ $latestPost->title }}">
                                     @else
                                         <div
                                             class="w-full h-full flex items-center justify-center text-gray-400 text-xs font-bold">

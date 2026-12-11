@@ -19,6 +19,7 @@ class PageController extends Controller
      * - Privacy Policy page
      * - Terms of Service page
      * - Authenticated dashboard (restricted to super-admin & writer roles)
+     *  - JSON Formatter page
      *
      */
 
@@ -62,4 +63,5 @@ class PageController extends Controller
             'title' => 'شروط الاستخدام',
         ]);
     }
+
 }
