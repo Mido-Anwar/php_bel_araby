@@ -46,5 +46,4 @@
 
 1. **استنساخ المستودع (Clone):**
    ```bash
-   git clone [https://github.com/YOUR_USERNAME/whiscrashow.git](https://github.com/YOUR_USERNAME/whiscrashow.git)
-   cd whiscrashow
+   git clone [https://github.com/Mido-Anwar/whiscrashow.git]
