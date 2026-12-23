@@ -28,7 +28,7 @@ class LearnReferenceController extends Controller
             self::CACHE_TTL,
             function () use ($technology) {
                 // البحث بالـ slug النصي القادم من الراوتر
-                $tech = Technology::where('slug', $technology)->with([
+                $tech = Technology::where('slug', $technology)->where('is_published', true)->with([
                     'sections' => fn($query) => $query->orderBy('id'),
                     'sections.concepts' => fn($query) => $query->orderBy('type')->orderBy('id'),
                 ])->firstOrFail();
@@ -69,7 +69,7 @@ class LearnReferenceController extends Controller
 
             $section->concepts->each(function ($concept) {
                 $concept->description = Purifier::clean($concept->description ?? '');
-                $concept->syntax      = Purifier::clean($concept->syntax ?? '');
+             
             });
         });
     }

@@ -41,9 +41,9 @@
                         <x-input-label for="type" :value="'نوع المفهوم'"
                             class="text-sm font-semibold text-gray-700 dark:text-gray-300" />
                         <select id="type" name="type"
-                            class="w-full px-4 py-3 rounded-xl border-gray-200 dark:border-gray-700 dark:bg-gray-900/50 dark:text-gray-100 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all duration-200 shadow-sm">
-                            <option value="concept" {{ old('type', $concept->type) == 'concept' ? 'selected' : '' }}>
-                                مفهوم (مفهوم عام / شرح)</option>
+                            class="w-full px-4 py-3  rounded-xl border-gray-200 dark:border-gray-700 dark:bg-gray-900/50 dark:text-gray-100 focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all duration-200 shadow-sm">
+                            <option class=" " value="concept" {{ old('type', $concept->type) == 'concept' ? 'selected' : '' }}>
+                                     مفهوم (مفهوم عام / شرح)   </option>
                             <option value="function" {{ old('type', $concept->type) == 'function' ? 'selected' : '' }}>
                                 دالة جاهزة (Built-in Function)</option>
                         </select>

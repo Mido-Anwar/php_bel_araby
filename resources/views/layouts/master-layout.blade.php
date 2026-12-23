@@ -40,7 +40,7 @@
     {{-- Vite --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    @livewireStyles
+
 </head>
 
 <body>
@@ -53,7 +53,6 @@
 
         <x-master.footer />
 
-        @livewireScripts
     </div>
     @stack('scripts')
 </body>

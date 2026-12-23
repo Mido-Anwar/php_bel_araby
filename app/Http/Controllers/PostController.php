@@ -85,6 +85,7 @@ class PostController extends Controller
      */
     public function show(Post $post): View
     {
+        $this->authorize('view', $post);
         $post->load(['image', 'user:id,name']);
 
         return view('blog.post.post-show', compact('post'));
@@ -98,6 +99,7 @@ class PostController extends Controller
      */
     public function edit(Post $post): View
     {
+        $this->authorize('update', $post);
         $title = 'تعديل المنشور';
         return view('blog.post.post-edit', compact('post', 'title'));
     }

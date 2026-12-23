@@ -12,7 +12,6 @@
         "php": "^8.3",
         "laravel/framework": "^13.0",
         "league/commonmark": "^2.10",
-        "livewire/livewire": "^3.6",
         "mews/purifier": "^3.4",
         "spatie/laravel-permission": "^6.21",
         "spatie/laravel-sitemap": "^8.2",

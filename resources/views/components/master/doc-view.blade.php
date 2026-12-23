@@ -37,7 +37,7 @@
         <!-- عنوان التكنولوجيا -->
         <div class="mb-6 pb-4 border-b border-slate-800/90 cursor-pointer group" @click="resetToTech()">
             <h2 dir="auto"
-                class="text-xl font-extrabold p-2 bg-indigo-500/15 border border-indigo-400/30 text-indigo-100"
+                class="text-xl font-extrabold p-2 bg-indigo-500/15 border border-indigo-400/30 text-indigo-100
                 text-white mt-1 group-hover:text-yellow-400 transition-colors break-words text-start">
                 {{ strtoupper($technology->name) }}
             </h2>
