@@ -47,7 +47,7 @@ trait HasRichContent
     {
         if (static::$markdownConverter === null) {
             static::$markdownConverter = new CommonMarkConverter([
-                'html_input' => 'allow',
+                'html_input' => 'strip',
                 'allow_unsafe_links' => false,
             ]);
         }

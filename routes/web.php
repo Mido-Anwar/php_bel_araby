@@ -42,12 +42,13 @@ Route::controller(ContactController::class)->group(function () {
  * Blog Routes
  * Handles the display of blog posts for public viewing.
  */
-Route::prefix('/blog')->controller(BlogController::class)->group(function () {
-    // Main blog page listing posts
-    Route::get('/', 'index')->name('blog.main');
-    // Show a specific blog post
-    Route::get('/{post}', 'show')->name('blog.show');
-})->name('blog');
+Route::prefix('/blog')
+    ->controller(BlogController::class)
+    ->name('blog.') // <-- هنا قبل group، ولاحظ النقطة في الآخر
+    ->group(function () {
+        Route::get('/', 'index')->name('main');      // الاسم النهائي: blog.main
+        Route::get('/{post}', 'show')->name('show');  // الاسم النهائي: blog.show
+    });
 
 /**
  * Documentation Routes

@@ -2,10 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
-
 /* إجبار صناديق الكود والـ Syntax highlighting على اتجاه LTR الصحيح برمجياً */
 pre, code, kbd, samp {
     direction: ltr !important;
     text-align: left !important;
     unicode-bidi: embed;
+}
+
+/* ═══════════════════════════════════════════ */
+/* Toast UI Editor — RTL Styles                */
+/* ═══════════════════════════════════════════ */
+
+.toastui-editor-defaultUI {
+    direction: rtl;
+    text-align: right;
+    font-family: "Cairo", "Figtree", sans-serif;
+}
+
+/* الحفاظ على مناطق كتابة وتنسيق الأكواد والروابط LTR لعدم تكسير الرموز التقنية */
+.toastui-editor-defaultUI .toastui-editor-ww-code-block,
+.toastui-editor-defaultUI .toastui-editor-md-container code,
+.toastui-editor-defaultUI .toastui-editor-contents pre {
+    direction: ltr !important;
+    text-align: left !important;
 }

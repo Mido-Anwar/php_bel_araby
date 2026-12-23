@@ -8,7 +8,6 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
     <title>{{ isset($title) ? $title . ' - ' . config('app.name') : config('app.name') }}</title>
-    @livewireStyles
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
@@ -16,7 +15,7 @@
     <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
 
     <!-- Scripts -->
-    @vite(['resources/css/app.css', 'resources/scss/app.scss', 'resources/js/app.js'])
+    @vite(['resources/css/app.css',  'resources/js/app.js'])
 </head>
 
 <body class="font-sans antialiased">
@@ -39,7 +38,7 @@
 
 
     </div>
-    @livewireScripts
+    
     @stack('scripts')
 </body>
 

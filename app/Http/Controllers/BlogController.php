@@ -3,14 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
-use Mews\Purifier\Facades\Purifier;
-use League\CommonMark\CommonMarkConverter;
-use League\CommonMark\Environment\Environment;
-use League\CommonMark\Extension\CommonMark\CommonMarkCoreExtension;
-use League\CommonMark\Extension\Autolink\AutolinkExtension;
-use League\CommonMark\MarkdownConverter;
 
 class BlogController extends Controller
 {
@@ -49,7 +42,7 @@ class BlogController extends Controller
         return view('blog.show-post', compact(
             'post',
             'title',
-          
+
         ));
     }
 }

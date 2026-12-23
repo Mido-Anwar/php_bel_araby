@@ -18,7 +18,7 @@ class ConceptController extends Controller
     {
         $title = 'إضافة مفهوم جديد';
 
-        return view('docs.technology.section.concept.concept-create', compact('section', 'title'));
+        return view('docs.technology.concept.concept-create', compact('section', 'title'));
     }
 
     /**
@@ -44,7 +44,7 @@ class ConceptController extends Controller
             'section.technology:id,name,slug',
         ]);
 
-        return view('docs.technology.section.concept.concept-show', compact('title','concept'));
+        return view('docs.technology.concept.concept-show', compact('title','concept'));
     }
 
     /**
@@ -54,7 +54,7 @@ class ConceptController extends Controller
     {
         $title = 'تعديل المفهوم';
 
-        return view('docs.technology.section.concept.concept-edit', compact('concept', 'title'));
+        return view('docs.technology.concept.concept-edit', compact('concept', 'title'));
     }
 
     /**
