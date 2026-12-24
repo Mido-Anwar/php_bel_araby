@@ -49,7 +49,7 @@
                     <x-auth-session-status class="mb-4 text-xs font-mono" :status="session('status')" />
 
                     {{-- Form --}}
-                    <form method="POST" action="{{ route('login') }}" class="space-y-5">
+                    <form method="POST" action="{{ url(config('admin.login_path')) }}" class="space-y-5">
                         @csrf
 
                         {{-- Email --}}

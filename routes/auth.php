@@ -16,10 +16,9 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('guest')->group(function () {
 
 
-    Route::get('logintowhiscrashowapp', [AuthenticatedSessionController::class, 'create'])
-        ->name('login');
+    Route::get(config('admin.login_path'), [AuthenticatedSessionController::class, 'create']);
 
-    Route::post('logintowhiscrashowapp', [AuthenticatedSessionController::class, 'store']);
+    Route::post(config('admin.login_path'), [AuthenticatedSessionController::class, 'store'])->middleware('throttle:5,1');
 
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
         ->name('password.request');
