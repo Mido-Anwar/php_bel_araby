@@ -15,4 +15,5 @@ return [
     */
     'email' => env('ADMIN_EMAIL', ' '),
     'password' => env('ADMIN_PASSWORD', ' '),
+    'login_path' => env('ADMIN_LOGIN_PATH', ' '),
 ];
