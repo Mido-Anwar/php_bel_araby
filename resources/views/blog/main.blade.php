@@ -157,7 +157,7 @@
 
                 {{-- ترقيم الصفحات (Pagination) --}}
                 @if ($posts->hasPages())
-                    <div class="mt-14 pt-6 border-t border-slate-800/70" dir="ltr">
+                    <div dir="rtl" class="mt-14 pt-6 border-t border-slate-800/70" dir="ltr">
                         {{ $posts->links() }}
                     </div>
                 @endif
