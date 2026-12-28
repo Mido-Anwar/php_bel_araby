@@ -221,6 +221,4 @@ class PostController extends Controller
             'height'    => $uploadData['height'] ?? null,
         ]);
     }
-
-
 }

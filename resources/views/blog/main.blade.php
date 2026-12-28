@@ -15,9 +15,11 @@
         <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
 
             {{-- رأس صفحة المدونة --}}
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-8 border-b border-slate-800/70">
+            <div
+                class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-8 border-b border-slate-800/70">
                 <div>
-                    <span class="inline-flex items-center gap-2 text-yellow-400/90 font-mono text-xs tracking-widest mb-3"
+                    <span
+                        class="inline-flex items-center gap-2 text-yellow-400/90 font-mono text-xs tracking-widest mb-3"
                         dir="ltr">
                         <span class="w-6 h-px bg-yellow-400/60"></span>
                         BLOG_ARCHIVE
@@ -68,8 +70,8 @@
                                         </div>
                                         <div
                                             class="relative w-12 h-12 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center text-yellow-400 mb-3 group-hover:scale-110 transition-transform duration-300">
-                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                                aria-hidden="true">
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor"
+                                                viewBox="0 0 24 24" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                                     d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
                                             </svg>
@@ -79,25 +81,22 @@
                                     </div>
                                 @endif
 
-                                {{-- تدرج داكن ناعم يدمج الصورة مع خلفية الكارت --}}
                                 <div aria-hidden="true"
                                     class="absolute inset-0 bg-gradient-to-t from-[#0b101b] via-[#0b101b]/20 to-transparent opacity-90">
                                 </div>
 
-                                {{-- شارة الحالة (منشور / مسودة) --}}
                                 <div class="absolute top-3.5 right-3.5 z-10">
-                                    @if ($post->is_published)
-                                        <span
-                                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold backdrop-blur-md shadow-sm">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                            منشور
-                                        </span>
-                                    @else
-                                        <span
-                                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold backdrop-blur-md shadow-sm">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                                            مسودة
-                                        </span>
+                                    @if ($post->series_slug)
+                                        <div class="absolute top-3.5 right-3.5 z-10">
+                                            <span
+                                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-yellow-500/15 border border-yellow-400/30 text-black text-[11px] font-bold backdrop-blur-md shadow-sm">
+                                                <span class="w-1.5 h-1.5 rounded-full text-blue-400/80"></span>
+                                                {{ $post->series_slug }}
+                                                @if ($post->series_order)
+                                                    <span class="text-black">#{{ $post->series_order }}</span>
+                                                @endif
+                                            </span>
+                                        </div>
                                     @endif
                                 </div>
                             </a>
@@ -148,11 +147,7 @@
                                         </svg>
                                     </a>
 
-                                    <span
-                                        class="text-[11px] font-mono text-slate-500 group-hover:text-slate-400 transition-colors"
-                                        dir="ltr">
-                                        #{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}
-                                    </span>
+
                                 </div>
                             </div>
 
@@ -171,7 +166,8 @@
                 <div class="py-20 text-center bg-slate-900/40 rounded-2xl border border-slate-800/80">
                     <div
                         class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center text-yellow-400">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                            aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
                                 d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
                         </svg>

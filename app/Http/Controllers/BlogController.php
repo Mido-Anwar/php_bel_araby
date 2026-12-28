@@ -16,7 +16,7 @@ class BlogController extends Controller
     {
         $title = 'المدونة';
 
-        $posts = Post::select('id', 'title', 'slug', 'created_at')
+        $posts = Post::select('id', 'title', 'slug','series_slug','series_order', 'created_at')
             ->with('image:id,mediable_id,mediable_type,file_path,alt_text')
             ->published()
             ->latest()
@@ -38,11 +38,17 @@ class BlogController extends Controller
         $title = $post->title;
         $post->load('image:id,mediable_id,mediable_type,file_path,alt_text');
 
+        $seriesPosts = $post->series_slug
+            ? Post::where('series_slug', $post->series_slug)
+                ->published()
+                ->orderBy('series_order')
+                ->get(['id', 'title', 'slug', 'series_order'])
+            : collect();
 
         return view('blog.show-post', compact(
             'post',
             'title',
-
+            'seriesPosts'
         ));
     }
 }
