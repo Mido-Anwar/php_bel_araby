@@ -55,7 +55,7 @@ Route::prefix('/blog')
  * Handles the display of technology documentation references.
  */
 Route::prefix('/docs')->controller(LearnReferenceController::class)->group(function () {
-    // Show documentation for a specific technology
+    Route::get('/concepts/{concept:id}', 'concept')->name('docs.concepts.show');
     Route::get('/{technology}', 'show')->name('docs.show');
 });
 
