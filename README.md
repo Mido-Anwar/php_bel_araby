@@ -19,7 +19,7 @@
 <h3 dir="rtl" align="right">2. استيراد وتوطين التوثيق بالذكاء الاصطناعي (Ollama)</h3>
 <ul dir="rtl" align="right">
   <li>يحتوي المشروع على أداة استيراد مخصصة (<code>ImportPhpDocs</code>) ومنطق بذر للبيانات (<code>DocumentationSeeder</code>) لتحويل التوثيق البرمجي وترجمته إلى العربية محلياً باستخدام <strong>Ollama AI</strong>.</li>
-  <li><strong>فلسفة المستودع الخفيف:</strong> المستودع يضم <em>الأدوات والفكرة</em> فقط، بينما ملفات البيانات المترجمة الضخمة (<code>database/seeders/data/*.json</code>) تُولَّد محلياً وتُستورد مباشرة إلى قاعدة البيانات دون تثقيل مستودع GitHub.</li>
+  <li><strong>فلسفة المستودع الخفيف:</strong> المستودع يضم <em>الأدوات والفكرة</em> فقط، بينما ملفات البيانات المترجمة الضخمة (<code>database/seeders/data/*.json</code>) تُولَّد محلياً وتُستورد مباشرة إلى قاعدة البيانات دون تثقيل مستودع GitHub.</li>
 </ul>
 
 <h3 dir="rtl" align="right">3. إدارة المحتوى والمقالات</h3>
@@ -53,6 +53,23 @@
 
 <hr />
 
+<h2 dir="rtl" align="right">إعدادات المشرف في ملف البيئة (<code>.env</code>)</h2>
+
+<p dir="rtl" align="right">المتغيرات الثلاثة التالية خاصة بإعدادات المشرف (Admin):</p>
+
+| المتغير | الوظيفة |
+| :--- | :--- |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | تعيين أول مستخدم في قاعدة البيانات كـ **Super Admin**. |
+| `ADMIN_LOGIN_PATH` | مسار دخول سري (Admin URL) غير متوقع لا يعرفه أحد لفتح صفحة تسجيل الدخول. |
+
+```dotenv
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=replace-with-a-strong-password
+ADMIN_LOGIN_PATH=secure-admin-portal-8f6c2a
+```
+
+<hr />
+
 <h2 dir="rtl" align="right">التشغيل محليًا (خطوة بخطوة)</h2>
 
 <h3 dir="rtl" align="right">1. استنساخ المشروع وتثبيت الاعتماديات</h3>
@@ -63,7 +80,25 @@ cd php_bel_araby
 cp .env.example .env
 composer install
 npm ci
+```
 
+<h3 dir="rtl" align="right">2. التهيئة والتشغيل</h3>
+
+<p dir="rtl" align="right">بعد إنشاء قاعدة البيانات وتعديل ملف <code dir="ltr">.env</code> بإعدادات الاتصال ومتغيرات المشرف، نفّذ الأوامر التالية:</p>
+
+```bash
+php artisan key:generate
+php artisan migrate --seed
+php artisan storage:link
+npm run build
+php artisan serve
+```
+
+<p dir="rtl" align="right">أثناء تطوير الواجهة، يمكنك تشغيل Vite في نافذة طرفية منفصلة باستخدام:</p>
+
+```bash
+npm run dev
+```
 
 <hr />
 
