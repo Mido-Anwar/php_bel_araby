@@ -15,7 +15,10 @@
     class="min-h-[calc(100vh-80px)] bg-slate-950 text-slate-100 flex flex-col lg:flex-row overflow-hidden border-t border-slate-800/80"
     x-data="docViewer({
         sections: @js($sectionsPayload),
-        conceptUrlTemplate: '{{ route('docs.concepts.show', ['concept' => '__ID__']) }}'
+        conceptUrlTemplate: '{{ route('docs.concepts.show', ['concept' => '__ID__']) }}',
+        techUrl: '{{ route('docs.show', $technology->slug) }}',
+        techName: @js($technology->name),
+        initialConcept: @js($initialConcept ?? null)
     })">
 
     <!-- القائمة الجانبية للتنقل (Sidebar) -->
@@ -23,12 +26,36 @@
         class="w-full lg:w-80 bg-slate-900/95 border-b lg:border-b-0 lg:border-l border-slate-800 p-5 sm:p-6 overflow-y-auto lg:max-h-[calc(100vh-80px)] backdrop-blur-md shrink-0">
 
         <!-- عنوان التكنولوجيا -->
-        <div class="mb-6 pb-4 border-b border-slate-800/90 cursor-pointer group" @click="resetToTech()">
+        <div class="mb-5 pb-4 border-b border-slate-800/90 cursor-pointer group" @click="resetToTech()">
             <h2 dir="auto"
                 class="text-xl font-extrabold p-2 bg-indigo-500/15 border border-indigo-400/30 text-indigo-100
                  mt-1 group-hover:text-yellow-400 transition-colors break-words text-start">
                 {{ strtoupper($technology->name) }}
             </h2>
+        </div>
+
+        <!-- خانة البحث الفوري -->
+        <div class="mb-6 relative">
+            <input type="text"
+                x-model="searchQuery"
+                placeholder="ابحث عن دالة أو مفهوم..."
+                class="w-full pl-9 pr-10 py-2.5 rounded-xl bg-slate-800/90 border border-slate-700/80 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-yellow-400 focus:border-yellow-400/60 transition-all" />
+
+            <!-- أيقونة العدسة -->
+            <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+
+            <!-- زر مسح البحث (X) يظهر فقط عند الكتابة -->
+            <button type="button"
+                x-show="searchQuery.trim() !== ''"
+                @click="clearSearch()"
+                x-cloak
+                class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-yellow-400 text-xs font-bold cursor-pointer">
+                ✕
+            </button>
         </div>
 
         {{-- 1. المفاهيم (Concepts) --}}
@@ -45,7 +72,8 @@
                     @endphp
 
                     @if ($concepts->count() > 0)
-                        <div class="space-y-2">
+                        <div class="space-y-2"
+                            x-show="sectionHasMatches(@js($concepts->pluck('title')->values()))">
                             <button type="button" @click="showSection({{ $section->id }})"
                                 class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-800/80 text-slate-100 border border-slate-700/60 hover:bg-slate-800 hover:border-yellow-400/40 hover:text-yellow-400 transition-all duration-200 shadow-sm text-start"
                                 :class="activeSection && activeSection.id === {{ $section->id }} && activeView === 'section' ?
@@ -56,14 +84,14 @@
                                         class="truncate text-sm font-medium">{{ $section->title }}</span>
                                 </span>
                                 <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-200 shrink-0 ms-2"
-                                    :class="openSections[{{ $section->id }}] ? 'rotate-180 text-yellow-400' : ''"
+                                    :class="openSections[{{ $section->id }}] || searchQuery.trim() !== '' ? 'rotate-180 text-yellow-400' : ''"
                                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M19 9l-7 7-7-7" />
                                 </svg>
                             </button>
 
-                            <div x-show="openSections[{{ $section->id }}]" x-cloak
+                            <div x-show="openSections[{{ $section->id }}] || searchQuery.trim() !== ''" x-cloak
                                 x-transition:enter="transition ease-out duration-200"
                                 x-transition:enter-start="opacity-0 -translate-y-1.5"
                                 x-transition:enter-end="opacity-100 translate-y-0"
@@ -71,16 +99,19 @@
 
                                 <ul class="space-y-1">
                                     @foreach ($concepts as $concept)
-                                        <li>
-                                            <button type="button"
-                                                @click="showConcept({{ $concept->id }}, {{ $section->id }})"
+                                        @php
+                                            $conceptUrl = route('docs.show', [$technology->slug, $concept->slug]);
+                                        @endphp
+                                        <li x-show="matchesSearch(@js($concept->title))">
+                                            <a href="{{ $conceptUrl }}"
+                                                @click.prevent="showConcept({{ $concept->id }}, {{ $section->id }}, '{{ $conceptUrl }}')"
                                                 :class="activeConceptId === {{ $concept->id }} &&
                                                     activeView === 'concept' ?
                                                     'bg-yellow-500/15 text-yellow-300 border-r-2 border-yellow-400 font-semibold' :
                                                     'text-slate-400 hover:text-yellow-300 hover:bg-slate-800/60'"
                                                 class="w-full text-start px-3 py-1.5 rounded-lg text-xs transition-all flex items-center justify-between">
                                                 <span dir="auto" class="truncate">{{ $concept->title }}</span>
-                                            </button>
+                                            </a>
                                         </li>
                                     @endforeach
                                 </ul>
@@ -107,7 +138,8 @@
                     @endphp
 
                     @if ($functions->count() > 0)
-                        <div class="space-y-2">
+                        <div class="space-y-2"
+                            x-show="sectionHasMatches(@js($functions->pluck('title')->values()))">
                             <button type="button" @click="showSection({{ $section->id }})"
                                 class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-800/80 text-slate-100 border border-slate-700/60 hover:bg-slate-800 hover:border-blue-400/40 hover:text-blue-400 transition-all duration-200 shadow-sm text-start"
                                 :class="activeSection && activeSection.id === {{ $section->id }} &&
@@ -119,14 +151,14 @@
                                         class="truncate text-sm font-medium">{{ $section->title }}</span>
                                 </span>
                                 <svg class="w-4 h-4 text-slate-400 transform transition-transform duration-200 shrink-0 ms-2"
-                                    :class="openSections[{{ $section->id }}] ? 'rotate-180 text-blue-400' : ''"
+                                    :class="openSections[{{ $section->id }}] || searchQuery.trim() !== '' ? 'rotate-180 text-blue-400' : ''"
                                     fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M19 9l-7 7-7-7" />
                                 </svg>
                             </button>
 
-                            <div x-show="openSections[{{ $section->id }}]" x-cloak
+                            <div x-show="openSections[{{ $section->id }}] || searchQuery.trim() !== ''" x-cloak
                                 x-transition:enter="transition ease-out duration-200"
                                 x-transition:enter-start="opacity-0 -translate-y-1.5"
                                 x-transition:enter-end="opacity-100 translate-y-0"
@@ -134,9 +166,12 @@
 
                                 <ul class="space-y-1">
                                     @foreach ($functions as $func)
-                                        <li>
-                                            <button type="button"
-                                                @click="showConcept({{ $func->id }}, {{ $section->id }})"
+                                        @php
+                                            $funcUrl = route('docs.show', [$technology->slug, $func->slug]);
+                                        @endphp
+                                        <li x-show="matchesSearch(@js($func->title))">
+                                            <a href="{{ $funcUrl }}"
+                                                @click.prevent="showConcept({{ $func->id }}, {{ $section->id }}, '{{ $funcUrl }}')"
                                                 :class="activeConceptId === {{ $func->id }} &&
                                                     activeView === 'concept' ?
                                                     'bg-blue-500/15 text-blue-300 border-r-2 border-blue-400 font-semibold' :
@@ -146,7 +181,7 @@
                                                     dir="ltr">{{ $func->title }}</span>
                                                 <span
                                                     class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 shrink-0">func</span>
-                                            </button>
+                                            </a>
                                         </li>
                                     @endforeach
                                 </ul>

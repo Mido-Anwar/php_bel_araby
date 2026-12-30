@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('guest')->group(function () {
 
 
-    Route::get(config('admin.login_path'), [AuthenticatedSessionController::class, 'create']);
+    Route::get(config('admin.login_path'), [AuthenticatedSessionController::class, 'create'])->name('login');
 
     Route::post(config('admin.login_path'), [AuthenticatedSessionController::class, 'store'])->middleware('throttle:5,1');
 

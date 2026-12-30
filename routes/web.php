@@ -56,7 +56,7 @@ Route::prefix('/blog')
  */
 Route::prefix('/docs')->controller(LearnReferenceController::class)->group(function () {
     Route::get('/concepts/{concept:id}', 'concept')->name('docs.concepts.show');
-    Route::get('/{technology}', 'show')->name('docs.show');
+    Route::get('/{technology}/{concept?}', 'show')->name('docs.show');
 });
 
 // dashboard & Authenticated Routes control panel of app - only for logged in users

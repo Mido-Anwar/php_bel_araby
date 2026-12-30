@@ -49,7 +49,6 @@
                         class="bg-gray-50/80 dark:bg-gray-900/50 text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider border-b border-gray-100 dark:border-gray-700/60">
                         <tr>
                             <th scope="col" class="px-4 py-4">#</th>
-                            <th scope="col" class="px-4 py-4">الصورة</th>
                             <th scope="col" class="px-4 py-4 max-w-xs">العنوان (Title)</th>
                             <th scope="col" class="px-4 py-4">الحالة</th>
                             <th scope="col" class="px-4 py-4">الكاتب (Author)</th>
@@ -61,31 +60,10 @@
                         @forelse ($posts as $post)
                             <tr class="hover:bg-gray-50/50 dark:hover:bg-gray-700/30 transition-colors">
                                 <td class="px-6 py-4 font-bold text-gray-700 dark:text-gray-400">
-                                    {{ $loop->iteration  }}
+                                    {{ $loop->iteration }}
                                 </td>
 
-                                <!-- Column: Post Image -->
-                                <td class="px-6 py-4">
-                                    <div
-                                        class="w-12 h-12 rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-700/50 shrink-0">
-                                        @if ($post->image)
-                                            <img src="{{ asset('storage/' . $post->image->file_path) }}"
-                                                alt="{{ $post->image->alt_text }}" loading="lazy"
-                                                class="w-full h-auto  object-cover">
-                                        @else
-                                            {{-- Placeholder SVG مدمج --}}
-                                            <div
-                                                class="w-full h-full flex items-center justify-center bg-gray-100 dark:bg-gray-900 text-emerald-600 dark:text-emerald-400">
-                                                <svg class="w-5 h-5 opacity-80" fill="none" stroke="currentColor"
-                                                    viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        stroke-width="1.5"
-                                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M4 8h16M4 8a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2V8z" />
-                                                </svg>
-                                            </div>
-                                        @endif
-                                    </div>
-                                </td>
+
 
                                 <!-- Column: Compact Title -->
                                 <td class="px-6 py-4 max-w-xs">
@@ -128,7 +106,9 @@
                                     @if ($post->series_slug)
                                         <span
                                             class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-                                            <span>{{ $post->series_slug }}</span>
+                                            <span>
+                                                 {{ Str::limit(strip_tags($post->series_slug), 20) }}
+                                            </span>
                                             @if ($post->series_order)
                                                 <span class="opacity-60">•</span>
                                                 <span class="font-bold">#{{ $post->series_order }}</span>

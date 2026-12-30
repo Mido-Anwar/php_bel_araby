@@ -15,12 +15,9 @@ class LearnReferenceController extends Controller
     private const CACHE_TTL = 3600;
 
     /**
-     * عرض صفحة التقنية بالتوثيق الخاص بها.
-     *
-     * @param string $technology (slug التقنية القادم من الراوتر)
-     * @return View
+     * عرض صفحة التقنية، أو صفحة دالة محددة إذا تم تمرير الـ slug الخاص بها (SEO-friendly).
      */
-    public function show(string $technology): View
+    public function show(string $technology, ?string $concept = null): View
     {
         $cacheKey = "technology.show.{$technology}";
 
@@ -42,39 +39,67 @@ class LearnReferenceController extends Controller
                     ])
                     ->firstOrFail();
 
-                // التنظيف هنا للتقنية والأقسام فقط
                 $this->sanitizeTechnologyContent($tech);
 
                 return $tech;
             }
         );
 
+        // 1. لو المستخدم أو جوجل فتح رابط دالة مباشر (/docs/php/addcslashes)
+        $initialConcept = null;
+        $title = $technologyModel->name;
+        $pageTitle = $technologyModel->name;
+        $pageSubtitle = 'توثيق رسمي';
+        $canonicalUrl = route('docs.show', $technology);
+
+        if ($concept !== null) {
+            // نبحث عن الدالة داخل أقسام نفس التقنية فقط (لأمان الروابط)
+            $sectionIds = $technologyModel->sections->pluck('id');
+
+            $conceptModel = Concept::whereIn('section_id', $sectionIds)
+                ->where('slug', $concept)
+                ->firstOrFail();
+
+            $initialConcept = $this->getConceptPayload($conceptModel);
+
+            // تحديث بيانات الـ SEO عشان جوجل يأرشف كل دالة باسمها ورابطها
+            $title = "{$initialConcept['title']} | {$technologyModel->name}";
+            $pageTitle = $initialConcept['title'];
+            $pageSubtitle = "دالة في {$technologyModel->name}";
+            $canonicalUrl = route('docs.show', [$technology, $concept]);
+        }
+
         return view('docs.main', [
-            'technology'   => $technologyModel,
-            'title'        => $technologyModel->name,
-            'pageTitle'    => $technologyModel->name,
-            'pageSubtitle' => 'توثيق رسمي',
-            'canonicalUrl' => route('docs.show', $technology),
+            'technology'     => $technologyModel,
+            'initialConcept' => $initialConcept,
+            'title'          => $title,
+            'pageTitle'      => $pageTitle,
+            'pageSubtitle'   => $pageSubtitle,
+            'canonicalUrl'   => $canonicalUrl,
         ]);
     }
 
     /**
      * جلب بيانات مفهوم أو دالة واحدة عبر Fetch API مع كاش مستقل.
-     *
-     * @param Concept $concept
-     * @return JsonResponse
      */
     public function concept(Concept $concept): JsonResponse
     {
+        return response()->json($this->getConceptPayload($concept));
+    }
+
+    /**
+     * دالة مساعدة مشتركة لجلب بيانات الدالة من الكاش (تمنع تكرار الكود).
+     */
+    private function getConceptPayload(Concept $concept): array
+    {
         $cacheKey = "concept.show.{$concept->id}";
 
-        $payload = Cache::remember(
+        return Cache::remember(
             $cacheKey,
             self::CACHE_TTL,
             function () use ($concept) {
                 $rawDescription = $concept->description ?? '';
 
-                // تحويل Markdown وإصلاح &lt;?php أولاً، ثم تنظيف الـ HTML بـ Purifier
                 $html = $rawDescription !== ''
                     ? Purifier::clean(Str::markdown(html_entity_decode($rawDescription)))
                     : '';
@@ -83,6 +108,7 @@ class LearnReferenceController extends Controller
                     'id'          => $concept->id,
                     'section_id'  => $concept->section_id,
                     'title'       => $concept->title,
+                    'slug'        => $concept->slug,
                     'type'        => $concept->type,
                     'syntax'      => $concept->syntax ?? '',
                     'return_type' => $concept->return_type ?? '',
@@ -90,15 +116,10 @@ class LearnReferenceController extends Controller
                 ];
             }
         );
-
-        return response()->json($payload);
     }
 
     /**
      * تنظيف محتوى التقنية والأقسام من أي أكواد HTML ضارة.
-     *
-     * @param Technology $technology
-     * @return void
      */
     private function sanitizeTechnologyContent(Technology $technology): void
     {
