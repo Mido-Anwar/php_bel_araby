@@ -1,78 +1,72 @@
 <h1 dir="rtl" align="right">ويسكراشو | Whiscrashow</h1>
 
-<p dir="rtl" align="right">منصة عربية لإدارة ونشر المقالات والشروحات التقنية، مع توثيق منظم للتقنيات والأقسام والمفاهيم البرمجية. مبنية باستخدام Laravel وBlade.</p>
+<p dir="rtl" align="right">منصة عربية متكاملة لإدارة ونشر المقالات والشروحات التقنية، مع نظام توثيق عربي تفاعلي وسريع للتقنيات والأقسام والمفاهيم البرمجية. مبنية باستخدام Laravel وBlade وAlpine.js، ومصممة بأداء عالٍ وتوافق كامل مع محركات البحث (SEO).</p>
 
 <p dir="rtl" align="right">🌐 <strong>الموقع الرسمي:</strong> <a href="https://whiscrashow.com">whiscrashow.com</a></p>
 
-<h2 dir="rtl" align="right">المميزات</h2>
+<hr />
 
+<h2 dir="rtl" align="right">المميزات والأفكار الأساسية</h2>
+
+<h3 dir="rtl" align="right">1. نظام التوثيق البرمجي التفاعلي (Hybrid SPA/SSR)</h3>
 <ul dir="rtl" align="right">
-  <li>إدارة المقالات والمسودات ونشرها، مع إمكانية تنظيم المقالات في سلاسل.</li>
-  <li>إنشاء توثيق للتقنيات وتقسيمه إلى أقسام ومفاهيم ودوال.</li>
-  <li>دعم أدوار المشرف والكاتب، مع تقييد إدارة التوثيق والمستخدمين للمشرف.</li>
-  <li>كتابة المحتوى بصيغة Markdown، مع تنظيف محتوى التوثيق قبل عرضه.</li>
-  <li>رفع صور المقالات وتحويلها إلى WebP وتحجيمها، وإدارة ملفات الوسائط عبر تخزين Laravel.</li>
-  <li>إنشاء روابط slug للمحتوى، وتوفير خريطة موقع XML.</li>
-  <li>صفحات ثابتة ونموذج للتواصل عبر البريد الإلكتروني.</li>
+  <li><strong>سرعة فائقة + SEO كامل:</strong> يجمع النظام بين التصفح السريع دون إعادة تحميل الصفحة (عبر <code>Alpine.js</code> و<code>fetch</code>) والروابط المباشرة الحقيقية (<code>/docs/{technology}/{concept}</code>) التي تمرّر المحتوى من السيرفر (<code>initialConcept</code>) لتقرأها محركات البحث فوراً.</li>
+  <li><strong>تخزين مؤقت ذكي في المتصفح (<code>conceptsCache</code>):</strong> بمجرد فتح أي مفهوم أو دالة، تُحفظ بياناتها في الذاكرة المحلية للمتصفح بحيث يصبح الرجوع إليها لحظياً دون أي طلبات إضافية للسيرفر.</li>
+  <li><strong>بحث فوري في الواجهة:</strong> تصفية لحظية للأقسام والمفاهيم والدوال داخل صفحة التوثيق.</li>
+  <li><strong>تنظيم هرمي مرن:</strong> تقسيم التوثيق إلى تقنيات (Technologies) ثم أقسام (Sections) ثم مفاهيم ودوال (Concepts) مع عرض الـ <code>syntax</code> ونوع القيمة المُرجعة والوصف.</li>
 </ul>
+
+<h3 dir="rtl" align="right">2. استيراد وتوطين التوثيق بالذكاء الاصطناعي (Ollama)</h3>
+<ul dir="rtl" align="right">
+  <li>يحتوي المشروع على أداة استيراد مخصصة (<code>ImportPhpDocs</code>) ومنطق بذر للبيانات (<code>DocumentationSeeder</code>) لتحويل التوثيق البرمجي وترجمته إلى العربية محلياً باستخدام <strong>Ollama AI</strong>.</li>
+  <li><strong>فلسفة المستودع الخفيف:</strong> المستودع يضم <em>الأدوات والفكرة</em> فقط، بينما ملفات البيانات المترجمة الضخمة (<code>database/seeders/data/*.json</code>) تُولَّد محلياً وتُستورد مباشرة إلى قاعدة البيانات دون تثقيل مستودع GitHub.</li>
+</ul>
+
+<h3 dir="rtl" align="right">3. إدارة المحتوى والمقالات</h3>
+<ul dir="rtl" align="right">
+  <li>إدارة المقالات والمسودات ونشرها، مع إمكانية تنظيم المقالات في سلاسل متتابعة.</li>
+  <li>كتابة المحتوى بصيغة <code>Markdown</code>، مع تنظيف محتوى التوثيق قبل عرضه لحماية الموقع.</li>
+  <li>رفع صور المقالات وتحويلها تلقائياً إلى صيغة <code>WebP</code> وتحجيمها لتحسين سرعة التحميل.</li>
+  <li>توليد روابط <code>slug</code> صديقة لمحركات البحث وخريطة موقع <code>XML</code>.</li>
+  <li>صفحات ثابتة ونموذج تواصل يعمل عبر البريد الإلكتروني.</li>
+</ul>
+
+<h3 dir="rtl" align="right">4. الأمان والصلاحيات (Security)</h3>
+<ul dir="rtl" align="right">
+  <li><strong>نظام أدوار وصلاحيات (RBAC):</strong> فصل كامل بين دور المشرف (Super Admin) والكاتب (Writer)، مع تقييد إدارة التوثيق والمستخدمين للمشرف.</li>
+  <li><strong>مسار تسجيل دخول سري:</strong> تم تغيير مسار الدخول الافتراضي من <code>/login</code> (يعيد <code>404</code> لإبعاد البوتات) إلى مسار مخصص يُضبط عبر ملف <code>.env</code>، مع الإبقاء على اسم الراوت الداخلي <code>login</code> لضمان توافق جميع وظائف Laravel (مثل إعادة تعيين كلمة المرور والـ Middleware).</li>
+  <li>تفعيل الحماية القياسية في Laravel: CSRF، تأكيد كلمة المرور، التحقق من البريد الإلكتروني، وتقييد معدل الطلبات (Rate Limiting).</li>
+</ul>
+
+<hr />
 
 <h2 dir="rtl" align="right">التقنيات والمتطلبات</h2>
 
 <ul dir="rtl" align="right">
-  <li>PHP 8.3 أو أحدث، وComposer.</li>
-  <li>Laravel 13.</li>
-  <li>MySQL أو MariaDB.</li>
-  <li>Node.js وnpm لبناء ملفات الواجهة باستخدام Vite.</li>
-  <li>امتداد GD في PHP مع دعم WebP لمعالجة صور المقالات.</li>
+  <li><strong>PHP 8.3</strong> أو أحدث + <strong>Composer</strong>.</li>
+  <li><strong>Laravel 13</strong> + <strong>Alpine.js</strong> + <strong>Vite</strong>.</li>
+  <li><strong>MySQL</strong> أو <strong>MariaDB</strong>.</li>
+  <li><strong>Node.js</strong> و<strong>npm</strong> لبناء ملفات الواجهة.</li>
+  <li>امتداد <strong>GD</strong> في PHP مع دعم <code>WebP</code> لمعالجة صور المقالات.</li>
+  <li><em>(اختياري)</em> <strong>Ollama</strong> على جهازك المحلي في حال أردت توليد وترجمة ملفات التوثيق بنفسك.</li>
 </ul>
 
-<h2 dir="rtl" align="right">التشغيل محليًا</h2>
+<hr />
 
-<p dir="rtl" align="right">استنسخ المستودع وثبّت اعتماديات PHP وJavaScript:</p>
+<h2 dir="rtl" align="right">التشغيل محليًا (خطوة بخطوة)</h2>
+
+<h3 dir="rtl" align="right">1. استنساخ المشروع وتثبيت الاعتماديات</h3>
 
 ```bash
-git clone https://github.com/Mido-Anwar/php_bel_araby.git
+git clone [https://github.com/Mido-Anwar/php_bel_araby.git](https://github.com/Mido-Anwar/php_bel_araby.git)
 cd php_bel_araby
 cp .env.example .env
 composer install
 npm ci
-```
 
-<p dir="rtl" align="right">أنشئ قاعدة بيانات، ثم حدّث ملف <code dir="ltr">.env</code> بإعدادات قاعدة البيانات (<code dir="ltr">DB_*</code>) ورابط التطبيق (<code dir="ltr">APP_URL</code>). قبل تشغيل البذر الأولي، اضبط بيانات المشرف ومسار تسجيل الدخول الخاص به:</p>
 
-```dotenv
-ADMIN_EMAIL=admin@example.com
-ADMIN_PASSWORD=replace-with-a-strong-password
-ADMIN_LOGIN_PATH=secure-admin-portal-8f6c2a
-```
+<hr />
 
-<p dir="rtl" align="right">غيّر القيم التجريبية إلى قيم خاصة وآمنة، ولا تشارك ملف <code dir="ltr">.env</code>. ينشئ البذر الأولي دور المشرف والمستخدم المحدد في <code dir="ltr">ADMIN_EMAIL</code> و<code dir="ltr">ADMIN_PASSWORD</code>.</p>
+<h2 dir="rtl" align="right">الترخيص (License)</h2>
 
-<p dir="rtl" align="right">بعد إعداد البيئة وقاعدة البيانات، نفّذ:</p>
-
-```bash
-php artisan key:generate
-php artisan migrate --seed
-php artisan storage:link
-npm run build
-php artisan serve
-```
-
-<p dir="rtl" align="right">افتح الرابط الذي يعرضه <code dir="ltr">php artisan serve</code>. أثناء تطوير الواجهة، يمكنك تشغيل Vite في نافذة طرفية منفصلة باستخدام:</p>
-
-```bash
-npm run dev
-```
-
-<h2 dir="rtl" align="right">الاختبارات</h2>
-
-```bash
-php artisan test
-```
-
-<h2 dir="rtl" align="right">ملاحظات</h2>
-
-<ul dir="rtl" align="right">
-  <li>إعدادات البريد الإلكتروني في <code dir="ltr">.env</code> مطلوبة لإرسال رسائل نموذج التواصل.</li>
-  <li>ملفات الوسائط العامة تُخزّن على قرص <code dir="ltr">public</code>؛ نفّذ <code dir="ltr">php artisan storage:link</code> لإتاحتها عبر الموقع.</li>
-</ul>
+<p dir="rtl" align="right">هذا المشروع مفتوح المصدر ومرخّص بموجب رخصة <a href="LICENSE">MIT License</a>. يمكنك استخدام الكود وتعديله وتوزيعه مع الاحتفاظ بإشعار حقوق الملكية الأصلي.</p>
