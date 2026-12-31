@@ -69,10 +69,22 @@ ADMIN_LOGIN_PATH=secure-admin-portal-8f6c2a
 ```
 </hr>
 
-<p dir="rtl" align="right"> متغيرات قاعدة البيانات (database) </p>
+<p><strong>تنبيه هام: قيم قاعدة البيانات داخل ملف <code>.env</code> (مثل اسم قاعدة البيانات واسم المستخدم وكلمة المرور) حساسة وضرورية لتشغيل المشروع، يُرجى ضبطها بما يناسب جهازك وعدم مشاركتها أو رفعها على GitHub.</strong></p>
 
-```dotenv
-
+<h3>كيف تجهّز قاعدة البيانات وتربطها بالمشروع (للمبتدئين):</h3>
+<ol>
+  <li>افتح برنامج السيرفر المحلي على جهازك (مثل <strong>XAMPP</strong> أو <strong>Laragon</strong>) وشغّل <strong>MySQL</strong>.</li>
+  <li>ادخل إلى لوحة التحكم <strong>phpMyAdmin</strong> (عادةً عبر الرابط <code>http://localhost/phpmyadmin</code>).</li>
+  <li>اضغط على <strong>New</strong> (جديد)، واكتب اسماً لقاعدة البيانات (مثلاً: <code>whiscrashow_db</code>)، ثم اضغط <strong>Create</strong> (إنشاء).</li>
+  <li>افتح ملف <code>.env</code> داخل مجلد المشروع وعدّل القيم التالية لتطابق بيانات جهازك:
+    <ul>
+      <li><code>DB_DATABASE=</code> اكتب اسم قاعدة البيانات التي أنشأتها (مثال: <code>whiscrashow_db</code>).</li>
+      <li><code>DB_USERNAME=</code> اسم المستخدم الافتراضي على الجهاز المحلي غالباً يكون <code>root</code>.</li>
+      <li><code>DB_PASSWORD=</code> اتركه فارغاً إذا كنت تستخدم الإعدادات الافتراضية لـ XAMPP أو Laragon، أو اكتب كلمة المرور الخاصة بك إن كنت قد أضفت واحدة.</li>
+    </ul>
+  </li>
+  <li>احفظ ملف <code>.env</code>، ثم شغّل أمر <code>php artisan migrate</code> في الطرفية (Terminal) لإنشاء الجداول تلقائياً داخل قاعدة البيانات.</li>
+</ol>
 
 <hr />
 
