@@ -67,6 +67,12 @@ ADMIN_EMAIL=admin@example.com
 ADMIN_PASSWORD=replace-with-a-strong-password
 ADMIN_LOGIN_PATH=secure-admin-portal-8f6c2a
 ```
+</hr>
+
+<p dir="rtl" align="right"> متغيرات قاعدة البيانات (database) </p>
+
+```dotenv
+
 
 <hr />
 
