@@ -1,0 +1,39 @@
+{
+  "_prism-BwvHlHit.js": {
+    "file": "assets/prism-BwvHlHit.js",
+    "name": "prism"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-BHh6EgpC.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-CWQ8iXkC.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "imports": [
+      "_prism-BwvHlHit.js"
+    ],
+    "css": [
+      "assets/app-DwCY2K8p.css"
+    ]
+  },
+  "resources/js/text-editor.js": {
+    "file": "assets/text-editor-B6knN3Az.js",
+    "name": "text-editor",
+    "src": "resources/js/text-editor.js",
+    "isEntry": true,
+    "imports": [
+      "_prism-BwvHlHit.js"
+    ],
+    "css": [
+      "assets/text-editor-BqEHuQEW.css"
+    ]
+  }
+}
