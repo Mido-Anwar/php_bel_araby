@@ -16,12 +16,17 @@
 </head>
 
 {{-- تم تعديل h-screen إلى min-h-screen وإزالة overflow-hidden للسماح بالتمرير --}}
-<body class="font-sans antialiased bg-[#0b0f19] text-slate-100 selection:bg-yellow-500 selection:text-slate-950 m-0 p-0 min-h-screen">
+
+<body
+    class="font-sans antialiased bg-[#0b0f19] text-slate-100 selection:bg-yellow-500 selection:text-slate-950 m-0 p-0 min-h-screen">
 
     {{-- المحتوى الرئيسي --}}
     <main class="w-full min-h-screen">
         {{ $slot }}
     </main>
+
+
+    @stack('scripts')
 
 </body>
 

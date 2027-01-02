@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* إجبار صناديق الكود والـ Syntax highlighting على اتجاه LTR الصحيح برمجياً */
+/* إجبار صناديق الكود والـ Syntax Highlighting على اتجاه LTR الصحيح برمجياً */
 pre, code, kbd, samp {
     direction: ltr !important;
     text-align: left !important;
@@ -27,7 +27,6 @@ pre, code, kbd, samp {
     text-align: left !important;
 }
 
-
 /* تنظيم اتجاه النصوص المختلطة (عربي + إنجليزي) تلقائياً */
 .doc-content p,
 .doc-content li,
@@ -40,14 +39,17 @@ pre, code, kbd, samp {
     text-align: start;
 }
 
-/* حاوية بلوك الكود مع زر النسخ */
+/* ═══════════════════════════════════════════ */
+/* Code Blocks Wrapper & Copy Button           */
+/* ═══════════════════════════════════════════ */
+
 .doc-content .code-block-wrapper {
     position: relative;
     margin: 1.5rem 0;
     border-radius: 0.75rem;
     overflow: hidden;
     border: 1px solid #334155;
-    background: #282c34;
+    background: #2d2d2d;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
@@ -90,10 +92,11 @@ pre, code, kbd, samp {
     border-color: rgba(52, 211, 153, 0.45);
 }
 
+/* إزالة أي تنسيق قد يغطي على ألوان Prism.js (Tomorrow Night) */
 .doc-content pre {
     direction: ltr !important;
     text-align: left !important;
-    background: #282c34 !important;
+    background: #2d2d2d !important;
     margin: 0 !important;
     padding: 1rem 1.25rem !important;
     overflow-x: auto;
@@ -101,52 +104,18 @@ pre, code, kbd, samp {
     border-radius: 0 !important;
 }
 
-/* إزالة لون Tailwind prose الأبيض من فوق أكواد Highlight.js */
 .doc-content.prose pre code,
 .doc-content pre code {
     direction: ltr !important;
     text-align: left !important;
     background: transparent !important;
-    color: inherit;
     padding: 0 !important;
     font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     font-size: 0.875rem;
     line-height: 1.75;
 }
 
-/* ألوان Atom One Dark إجبارية عشان متتغطاش */
-.hljs {
-    color: #abb2bf !important;
-    background: #282c34 !important;
-}
-.hljs-keyword,
-.hljs-selector-tag,
-.hljs-literal {
-    color: #c678dd !important;
-}
-.hljs-string,
-.hljs-attr {
-    color: #98c379 !important;
-}
-.hljs-title,
-.hljs-section,
-.hljs-function .hljs-title {
-    color: #61afef !important;
-}
-.hljs-variable,
-.hljs-template-variable {
-    color: #e06c75 !important;
-}
-.hljs-number,
-.hljs-built_in {
-    color: #d19a66 !important;
-}
-.hljs-comment {
-    color: #5c6370 !important;
-    font-style: italic;
-}
-
-/* عزل الكلمات البرمجية داخل الجمل العربية */
+/* عزل الكلمات البرمجية القصيرة داخل الجمل العربية فقط (خارج pre) */
 .doc-content :not(pre) > code {
     direction: ltr;
     unicode-bidi: isolate;

@@ -79,17 +79,15 @@
                 @endif
 
                 {{-- محتوى المقال المنسق الواسع (Prose) --}}
-                <div class="prose prose-invert max-w-none text-base sm:text-lg lg:text-xl leading-relaxed
-                    prose-headings:text-[#b59a6c] prose-headings:font-serif
-                    prose-a:text-[#218a55] hover:prose-a:text-[#218a55]/80
-                    prose-strong:text-white
-                    prose-code:text-[#b59a6c] prose-code:bg-[#111417] prose-code:px-2 prose-code:py-0.5 prose-code:rounded prose-code:border prose-code:border-[#353e43]
-                    prose-pre:bg-[#111417] prose-pre:border prose-pre:border-[#353e43] prose-pre:rounded-2xl
-                    prose-blockquote:border-s-4 prose-blockquote:border-[#b59a6c] prose-blockquote:bg-[#b59a6c]/5 prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:rounded-r-2xl prose-blockquote:text-slate-200
-                    prose-table:border prose-table:border-[#353e43] prose-table:rounded-xl prose-table:overflow-hidden
-                    prose-th:bg-[#1a1d21] prose-th:text-[#218a55] prose-th:border-[#353e43] prose-th:p-4
-                    prose-td:border prose-td:border-[#353e43] prose-td:p-4
-                    prose-ul:my-6 prose-ul:pr-6 prose-ol:my-6 prose-ol:pr-6 prose-li:my-2 prose-li:marker:text-[#218a55]"
+                <div class="doc-content prose prose-invert max-w-none text-base sm:text-lg lg:text-xl leading-relaxed
+    prose-headings:text-[#b59a6c] prose-headings:font-serif
+    prose-a:text-[#218a55] hover:prose-a:text-[#218a55]/80
+    prose-strong:text-white
+    prose-blockquote:border-s-4 prose-blockquote:border-[#b59a6c] prose-blockquote:bg-[#b59a6c]/5 prose-blockquote:py-4 prose-blockquote:px-6 prose-blockquote:rounded-r-2xl prose-blockquote:text-slate-200
+    prose-table:border prose-table:border-[#353e43] prose-table:rounded-xl prose-table:overflow-hidden
+    prose-th:bg-[#1a1d21] prose-th:text-[#218a55] prose-th:border-[#353e43] prose-th:p-4
+    prose-td:border prose-td:border-[#353e43] prose-td:p-4
+    prose-ul:my-6 prose-ul:pr-6 prose-ol:my-6 prose-ol:pr-6 prose-li:my-2 prose-li:marker:text-[#218a55]"
                     dir="auto">
                     {!! $post->parsed_content !!}
                 </div>
@@ -118,4 +116,5 @@
 
         </div>
     </div>
+
 </x-guest-layout>
